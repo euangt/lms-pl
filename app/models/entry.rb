@@ -10,4 +10,17 @@ class Entry < ApplicationRecord
   validates :user_id, uniqueness: { scope: :season_id }
 
   scope :currently_active, -> { where(status: statuses[:active]) }
+
+  def eliminate!(gameweek:, reason:)
+    update!(
+      status: :eliminated,
+      eliminated_at: Time.current,
+      eliminated_reason: reason,
+      eliminated_gameweek: gameweek
+    )
+  end
+
+  def mark_winner!
+    update!(status: :winner)
+  end
 end
