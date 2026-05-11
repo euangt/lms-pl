@@ -2,7 +2,7 @@ class CompetitionsController < ApplicationController
   def show
     @season = Season
       .includes(entries: :user)
-      .includes(gameweeks: { matches: [:home_team, :away_team] })
+      .includes(gameweeks: { matches: [ :home_team, :away_team ] })
       .order(created_at: :desc)
       .first
 

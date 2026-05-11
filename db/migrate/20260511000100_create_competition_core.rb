@@ -42,7 +42,7 @@ class CreateCompetitionCore < ActiveRecord::Migration[8.1]
       t.timestamps
     end
 
-    add_index :gameweeks, [:season_id, :number], unique: true
+    add_index :gameweeks, [ :season_id, :number ], unique: true
     add_check_constraint :gameweeks, "number > 0", name: "chk_gameweeks_number_positive"
 
     create_table :matches do |t|
@@ -73,7 +73,7 @@ class CreateCompetitionCore < ActiveRecord::Migration[8.1]
       t.timestamps
     end
 
-    add_index :entries, [:user_id, :season_id], unique: true
+    add_index :entries, [ :user_id, :season_id ], unique: true
 
     create_table :selections do |t|
       t.references :entry, null: false, foreign_key: true
@@ -87,7 +87,7 @@ class CreateCompetitionCore < ActiveRecord::Migration[8.1]
       t.timestamps
     end
 
-    add_index :selections, [:entry_id, :gameweek_id], unique: true
+    add_index :selections, [ :entry_id, :gameweek_id ], unique: true
     add_check_constraint :selections, "gameweek_number > 0", name: "chk_selections_gameweek_number_positive"
 
     add_reference :seasons, :winner_entry, foreign_key: { to_table: :entries }

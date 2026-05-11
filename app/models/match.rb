@@ -13,7 +13,7 @@ class Match < ApplicationRecord
   validates :away_score, numericality: { greater_than_or_equal_to: 0, only_integer: true }, allow_nil: true
 
   def includes_team?(team_id)
-    [home_team_id, away_team_id].include?(team_id)
+    [ home_team_id, away_team_id ].include?(team_id)
   end
 
   def team_result(team_id)

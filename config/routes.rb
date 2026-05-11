@@ -5,7 +5,7 @@ Rails.application.routes.draw do
   resource :competition, only: :show
 
   resources :entries, only: [] do
-    resources :selections, only: [:index, :create]
+    resources :selections, only: [ :index, :create ]
   end
 
   namespace :admin do

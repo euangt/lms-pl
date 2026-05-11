@@ -18,7 +18,7 @@ RSpec.describe Competitions::EvaluateGameweek, type: :service do
     entry_a = Entry.create!(user: user_a, season: season, status: :active)
     entry_b = Entry.create!(user: user_b, season: season, status: :active)
 
-    [match, entry_a, entry_b]
+    [ match, entry_a, entry_b ]
   end
 
   it "progresses winning selections and marks the last active entry as winner" do

@@ -11,7 +11,7 @@ class Season < ApplicationRecord
   validates :entry_fee_pence, numericality: { greater_than: 0, only_integer: true }
 
   def broadcast_dashboard_refresh!
-    active_entries = entries.includes(:user).where(status: [Entry.statuses[:active], Entry.statuses[:winner]]).to_a
+    active_entries = entries.includes(:user).where(status: [ Entry.statuses[:active], Entry.statuses[:winner] ]).to_a
     eliminated_entries = entries.includes(:user).where(status: Entry.statuses[:eliminated]).to_a
 
     current_gameweek = gameweeks.find(&:evaluation_state_pending?) || gameweeks.max_by(&:number)
