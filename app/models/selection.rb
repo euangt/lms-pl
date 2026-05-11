@@ -12,6 +12,7 @@ class Selection < ApplicationRecord
   validates :gameweek_number, numericality: { greater_than: 0, only_integer: true }
   validate :match_belongs_to_gameweek
   validate :team_in_match
+  validate :team_not_reused_in_20_week_window
 
   before_validation :assign_gameweek_number, if: -> { gameweek.present? && gameweek_number.blank? }
 
@@ -37,5 +38,20 @@ class Selection < ApplicationRecord
     return if match.includes_team?(team_id)
 
     errors.add(:team_id, "must be one of the teams in the selected match")
+  end
+
+  def team_not_reused_in_20_week_window
+    return if entry_id.blank? || team_id.blank? || gameweek_number.blank?
+
+    window_start = gameweek_number - 19
+    exists = self.class
+      .where(entry_id: entry_id, team_id: team_id)
+      .where(gameweek_number: window_start..gameweek_number)
+      .where.not(id: id)
+      .exists?
+
+    return unless exists
+
+    errors.add(:team_id, "cannot be reused within a 20-gameweek window")
   end
 end
