@@ -1,0 +1,36 @@
+<% content_for :title, "LMS Dashboard" %>
+
+<% if @season.blank? %>
+  <section class="lms-panel text-center">
+    <h1 class="font-display text-3xl uppercase tracking-wide text-club-navy dark:text-white">No Competition Yet</h1>
+    <p class="mt-3 text-sm text-slate-700 dark:text-slate-300">
+      The season lobby will appear here once the first gameweek and entries are created.
+    </p>
+  </section>
+<% else %>
+  <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <%= turbo_frame_tag "prize_pot" do %>
+      <%= render "prize_pot", season: @season, pot_pence: @pot_pence, gameweek: @current_gameweek, deadline_at: @deadline_at %>
+    <% end %>
+
+    <article class="lms-panel sm:col-span-2">
+      <h2 class="font-display text-2xl uppercase tracking-wide text-club-navy dark:text-white">Lobby</h2>
+      <p class="mt-2 text-sm text-slate-700 dark:text-slate-300">
+        Track active survivors, monitor deadline pressure, and lock picks before kickoff.
+      </p>
+    </article>
+  </section>
+
+  <section class="mt-5 grid gap-4 lg:grid-cols-3">
+    <%= turbo_frame_tag "leaderboard", class: "lg:col-span-2" do %>
+      <%= render "leaderboard", active_entries: @active_entries, eliminated_entries: @eliminated_entries %>
+    <% end %>
+
+    <article class="lms-panel" aria-live="polite">
+      <h2 class="font-display text-xl uppercase tracking-wide text-club-navy dark:text-white">Make Your Pick</h2>
+      <p class="mt-2 text-sm text-slate-700 dark:text-slate-300">
+        Selection workflow is enabled in the next UI step.
+      </p>
+    </article>
+  </section>
+<% end %>
