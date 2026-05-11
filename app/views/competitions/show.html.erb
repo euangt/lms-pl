@@ -26,11 +26,11 @@
       <%= render "leaderboard", active_entries: @active_entries, eliminated_entries: @eliminated_entries %>
     <% end %>
 
-    <article class="lms-panel" aria-live="polite">
-      <h2 class="font-display text-xl uppercase tracking-wide text-club-navy dark:text-white">Make Your Pick</h2>
-      <p class="mt-2 text-sm text-slate-700 dark:text-slate-300">
-        Selection workflow is enabled in the next UI step.
-      </p>
-    </article>
+    <%= render "selection_form",
+      season: @season,
+      gameweek: @current_gameweek,
+      selected_entry: @selected_entry,
+      used_team_ids: @used_team_ids,
+      match_options: @match_options %>
   </section>
 <% end %>

@@ -1,0 +1,58 @@
+<article class="lms-panel" data-controller="pick-form" aria-live="polite">
+  <h2 class="font-display text-xl uppercase tracking-wide text-club-navy dark:text-white">Make Your Pick</h2>
+
+  <% if selected_entry.blank? || gameweek.blank? %>
+    <p class="mt-3 text-sm text-slate-700 dark:text-slate-300">A selection form will unlock once a gameweek and active entry are available.</p>
+  <% else %>
+    <p class="mt-2 text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Entry: <span class="font-semibold text-slate-700 dark:text-slate-200"><%= selected_entry.user.name %></span></p>
+
+    <%= form_with url: entry_selections_path(selected_entry), method: :post, class: "mt-4 space-y-3", data: { action: "submit->pick-form#confirm", pick_form_target: "form" } do |f| %>
+      <%= f.hidden_field :gameweek_id, value: gameweek.id, name: "selection[gameweek_id]" %>
+
+      <div>
+        <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300" for="selection_match_id">Fixture</label>
+        <select id="selection_match_id" name="selection[match_id]" class="w-full rounded-lg border border-slate-300 bg-white/80 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900/80" data-pick-form-target="match" data-action="change->pick-form#fixtureChanged">
+          <option value="">Select fixture</option>
+          <% match_options.each do |option| %>
+            <option value="<%= option[:id] %>" data-locked="<%= option[:locked] %>" data-kickoff="<%= option[:kickoff_at].iso8601 %>"><%= option[:label] %> <% if option[:locked] %>(Locked)<% end %></option>
+          <% end %>
+        </select>
+      </div>
+
+      <div>
+        <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300" for="selection_team_id">Team</label>
+        <select id="selection_team_id" name="selection[team_id]" class="w-full rounded-lg border border-slate-300 bg-white/80 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900/80" data-pick-form-target="team" data-used-team-ids="<%= used_team_ids.join(",") %>">
+          <option value="">Select team</option>
+          <% match_options.each do |option| %>
+            <% option[:teams].each do |team| %>
+              <option value="<%= team[:id] %>" data-match-id="<%= option[:id] %>" <%= used_team_ids.include?(team[:id]) ? "disabled" : nil %> hidden>
+                <%= team[:name] %> <%= used_team_ids.include?(team[:id]) ? "(Already used)" : "" %>
+              </option>
+            <% end %>
+          <% end %>
+        </select>
+      </div>
+
+      <p class="hidden rounded-lg border border-amber-300 bg-amber-100/70 px-3 py-2 text-xs text-amber-900 dark:border-amber-600/60 dark:bg-amber-900/40 dark:text-amber-200" data-pick-form-target="lockWarning">
+        This fixture has already kicked off and is locked.
+      </p>
+
+      <button type="submit" class="inline-flex w-full items-center justify-center rounded-lg bg-club-blue px-4 py-2 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60" data-pick-form-target="submit">
+        Submit Pick
+      </button>
+
+      <p class="text-xs text-slate-600 dark:text-slate-300">Your pick is final once submitted.</p>
+    <% end %>
+
+    <dialog class="w-full max-w-sm rounded-xl border border-slate-300 bg-white p-0 text-slate-900 shadow-xl dark:border-slate-700 dark:bg-slate-900 dark:text-white" data-pick-form-target="modal">
+      <div class="p-4">
+        <h3 class="font-display text-lg uppercase tracking-wide">Confirm Pick</h3>
+        <p class="mt-2 text-sm" data-pick-form-target="summary">Please confirm your selection.</p>
+        <div class="mt-4 flex gap-2">
+          <button type="button" class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-600" data-action="pick-form#cancel">Cancel</button>
+          <button type="button" class="flex-1 rounded-lg bg-club-blue px-3 py-2 text-sm font-semibold text-white" data-action="pick-form#submit">Confirm</button>
+        </div>
+      </div>
+    </dialog>
+  <% end %>
+</article>
