@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html class="dark">
   <head>
-    <title><%= content_for(:title) || "Lms Pl" %></title>
+    <title><%= content_for(:title) || "Last Man Standing" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Lms Pl">
@@ -18,12 +18,26 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <%= yield %>
+  <body class="min-h-screen">
+    <header class="sticky top-0 z-50 border-b border-white/25 bg-club-slate/85 backdrop-blur">
+      <nav class="lms-shell flex items-center justify-between py-3 text-white">
+        <div>
+          <p class="font-display text-xl uppercase tracking-wide">LMS Premier League</p>
+          <p class="text-xs text-white/75">Hotwire Edition</p>
+        </div>
+        <div class="rounded-lg border border-white/30 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white/90">
+          Matchday HQ
+        </div>
+      </nav>
+    </header>
+
+    <main class="lms-shell mt-4">
+      <%= render "shared/flash" %>
+      <%= yield %>
+    </main>
   </body>
 </html>

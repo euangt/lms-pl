@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@source "../../views/**/*";
+@source "../../javascript/**/*";
+
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap");
+
+@layer base {
+	:root {
+		--surface: #f3f8f3;
+		--surface-strong: #ffffff;
+		--ink: #12202b;
+		--accent: #1357d8;
+		--accent-warm: #f2b705;
+	}
+
+	.dark {
+		--surface: #0d1625;
+		--surface-strong: #142033;
+		--ink: #f4f8ff;
+		--accent: #79a6ff;
+		--accent-warm: #ffd15e;
+	}
+
+	body {
+		font-family: "Barlow", ui-sans-serif, system-ui;
+		color: var(--ink);
+		background:
+			radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--accent) 14%, transparent) 0, transparent 30%),
+			radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--accent-warm) 20%, transparent) 0, transparent 28%),
+			linear-gradient(180deg, var(--surface) 0%, color-mix(in srgb, var(--surface) 82%, #000) 100%);
+		min-height: 100vh;
+	}
+}
+
+@layer components {
+	.lms-shell {
+		@apply mx-auto w-full max-w-6xl px-4 pb-8 pt-4 sm:px-6 lg:px-8;
+	}
+
+	.lms-panel {
+		background-color: color-mix(in srgb, var(--surface-strong) 92%, transparent);
+		@apply rounded-2xl border border-white/35 p-4 shadow-card backdrop-blur;
+	}
+}

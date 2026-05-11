@@ -1,0 +1,7 @@
+<% flash.each do |type, message| %>
+  <% tone = type.to_s == "alert" ? "bg-red-600/90 border-red-300" : "bg-emerald-600/90 border-emerald-300" %>
+  <div class="<%= ["mb-3 rounded-xl border px-4 py-3 text-sm text-white shadow-card", tone].join(" ") %>" role="status" aria-live="polite">
+    <p class="font-semibold"><%= type.to_s.titleize %></p>
+    <p class="mt-1"><%= message %></p>
+  </div>
+<% end %>

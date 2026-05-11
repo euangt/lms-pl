@@ -16,8 +16,8 @@ module LmsPl
     # Common ones are `templates`, `generators`, or `middleware`, for example.
     config.autoload_lib(ignore: %w[assets tasks])
 
-    # This backend is consumed by external clients.
-    config.api_only = true
+    # Backend serves JSON APIs and Hotwire-rendered views.
+    config.api_only = false
     config.active_job.queue_adapter = :sidekiq
 
     # Configuration for the application, engines, and railties goes here.

@@ -1,4 +1,7 @@
-class ApplicationController < ActionController::API
+class ApplicationController < ActionController::Base
+	protect_from_forgery with: :exception
+	skip_forgery_protection if: -> { request.format.json? }
+
 	rescue_from ActiveRecord::RecordNotFound, with: :render_not_found
 	rescue_from ActiveRecord::RecordInvalid, with: :render_unprocessable_entity
 
