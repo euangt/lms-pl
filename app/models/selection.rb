@@ -15,6 +15,7 @@ class Selection < ApplicationRecord
   validate :team_not_reused_in_20_week_window
 
   before_validation :assign_gameweek_number, if: -> { gameweek.present? && gameweek_number.blank? }
+  after_commit :broadcast_dashboard_refresh
 
   def kickoff_closed?(current_time = Time.current)
     match.kickoff_at <= current_time
@@ -53,5 +54,9 @@ class Selection < ApplicationRecord
     return unless exists
 
     errors.add(:team_id, "cannot be reused within a 20-gameweek window")
+  end
+
+  def broadcast_dashboard_refresh
+    entry.season.broadcast_dashboard_refresh!
   end
 end

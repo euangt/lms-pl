@@ -21,6 +21,8 @@ module Competitions
         gameweek.update!(evaluation_state: :evaluated, evaluated_at: Time.current)
       end
 
+      season.broadcast_dashboard_refresh!
+
       result(:evaluated)
     end
 

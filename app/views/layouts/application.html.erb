@@ -36,7 +36,9 @@
     </header>
 
     <main class="lms-shell mt-4">
-      <%= render "shared/flash" %>
+      <div id="flash">
+        <%= render "shared/flash" %>
+      </div>
       <%= yield %>
     </main>
   </body>

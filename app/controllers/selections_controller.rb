@@ -15,14 +15,26 @@ class SelectionsController < ApplicationController
     match = Match.find(selection_params[:match_id])
     team = Team.find(selection_params[:team_id])
 
-    selection = Selections::Create.new(
+    Selections::Create.new(
       entry: entry,
       gameweek: gameweek,
       team: team,
       match: match
     ).call
 
-    render json: serialize_selection(selection), status: :created
+    respond_to do |format|
+      format.json do
+        selection = entry.selections.order(created_at: :desc).first
+        render json: serialize_selection(selection), status: :created
+      end
+      format.turbo_stream do
+        flash.now[:notice] = "Selection submitted successfully"
+        render turbo_stream: turbo_stream.replace("flash", partial: "shared/flash")
+      end
+      format.html do
+        redirect_to competition_path, notice: "Selection submitted successfully"
+      end
+    end
   end
 
   private

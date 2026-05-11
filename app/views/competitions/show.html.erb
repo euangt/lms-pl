@@ -8,6 +8,8 @@
     </p>
   </section>
 <% else %>
+  <%= turbo_stream_from "competition_dashboard" %>
+
   <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
     <%= turbo_frame_tag "prize_pot" do %>
       <%= render "prize_pot", season: @season, pot_pence: @pot_pence, gameweek: @current_gameweek, deadline_at: @deadline_at %>
